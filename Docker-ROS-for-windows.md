@@ -67,7 +67,9 @@ docker run --name ros2-humble --user=user --env=DISPLAY=host.docker.internal:0 -
 Install Xming : [Xming X Server for Windows](https://sourceforge.net/projects/xming/)
 
 then start X-launch on your host machine. (select "multiple windows") and let 0 as display number (this is the number we settled in the container environment variable).
-
+Then select "Start no client"
+Then let "clipboard" on and just click on the "next button"
+To finish you can click on "finish". You are now ready!
 
 Now, run your container and launch terminator with the command:
 ```bash
@@ -121,6 +123,7 @@ source /opt/ros/humble/setup.bash
 
 you can add this one to your .bashrc file :)
 
+Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)
 
 # Exporting your Image
 If you want to export your Docker Image after your ROS/ROS2 development or with your fresh ROS/ROS2 installation, use those command lines on your host machine:
