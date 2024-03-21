@@ -17,7 +17,7 @@ In order to install Docker Desktop, you can follow those steps:
 
 Once finished, you're ready to go
 
-# Docker no gui
+# Docker Engine Install
 
 You can find more detailed steps on the official docker website: https://docs.docker.com/engine/install/ubuntu/
 
