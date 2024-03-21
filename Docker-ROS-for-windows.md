@@ -19,17 +19,16 @@ Once finished, you're ready to go
 
 # DockerFile
 A DockerFile is a file that contains all the necessary instructions to create a Docker image. It describes the environment you want to work in, and you will be able to replicate in the future (what's pretty useful). 
-This is the DockerFile is made for the ubuntu22 version we need in order to install ROS2 Humble next.  
+This is the DockerFile is based on ros2 Humble, working on Ubuntu 22.04.  
 
 ```docker
-#change the version if needed
-FROM ubuntu:22.04 
+#change the distro if needed, you can also use a ubuntu image and make your custom ROS install on it.
+FROM ros:humble
 ARG DEBIAN_FRONTEND=noninteractive
 
 USER root
 
 RUN apt-get update
-  
 
 RUN apt-get install -y build-essential sudo terminator iproute2 gedit lsb-release lsb-core wget nano
 
@@ -76,54 +75,34 @@ Now, run your container and launch terminator with the command:
 terminator -u&
 ```
 You now have your best friend in order to work :)
-You are now ready to go, let's install ROS2!
 
 # ROS2 install
-Use this as a bash file in order to automatically install ROS2 humble, if you are using an other version, refer to the ros documentaion in order to install it (https://docs.ros.org).
-```bash
-#!/bin/bash
 
-sudo apt-get install -y build-essential sudo terminator iproute2 gedit lsb-release lsb-core wget nano
-
-locale  # check for UTF-8
-sudo apt update 
-sudo apt install locales -y
-sudo locale-gen en_US en_US.UTF-8
-sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
-export LANG=en_US.UTF-8
-locale  # verify settings
-
-sudo apt update
-
-sudo apt install software-properties-common -y
-sudo add-apt-repository universe -y
-
-sudo apt update && sudo apt install curl
-sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-
-sudo apt update
-sudo apt upgrade
-
-sudo apt install iputils-ping -y
-
-sudo apt install ros-humble-desktop
-
-source /opt/ros/humble/setup.bash
-
-sudo apt-get install python3-rosdep
-sudo apt install python3-colcon-common-extensions
-```
-
-Don't forget to source your ROS
+Don't forget to source your ROS2!
 ```bash
 source /opt/ros/humble/setup.bash
 ```
+I recommand to set this one to your .bashrc file (of the container user), it will then apply every time you open your terminator.
 
-you can add this one to your .bashrc file :)
+Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)  
+you will need to install the package first:
+```bash
+sudo apt-get install ros-humble-rviz2
+```
 
-Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)
+then source your bashrc if you added the ros source command:
+```bash
+source ~/.bashrc
+```
+or just resource your ROS2 as we did earlier.
+
+then start your rviz!
+
+```bash
+rviz2
+```
+
+
 
 # Exporting your Image
 If you want to export your Docker Image after your ROS/ROS2 development or with your fresh ROS/ROS2 installation, use those command lines on your host machine:
