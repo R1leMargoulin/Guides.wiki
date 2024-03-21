@@ -4,7 +4,7 @@ In this Guide, we will describe the steps to install a ubuntu22.04 based docker 
 If you work on windows, please be careful with your firewall rules, some ports used by ROS/ROS2 may be blocked.
 
 # Docker Installation
-You can work with Docker Desktop or classic CLI docker.
+You can work with Docker Desktop or classic CLI docker I'll use docker Desktop fot the windows guide.
 # Docker desktop install
 
 In order to install Docker Desktop, you can follow those steps:
@@ -16,16 +16,6 @@ In order to install Docker Desktop, you can follow those steps:
 
 
 Once finished, you're ready to go
-
-# Docker Engine Install
-
-You can find more detailed steps on the official docker website: https://docs.docker.com/engine/install/ubuntu/
-
-```bash
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
-
-
 
 # DockerFile
 A DockerFile is a file that contains all the necessary instructions to create a Docker image. It describes the environment you want to work in, and you will be able to replicate in the future (what's pretty useful). 
