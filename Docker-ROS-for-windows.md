@@ -66,7 +66,7 @@ docker run --name ros2-humble --user=user --env=DISPLAY=host.docker.internal:0 -
 # GUI on the Docker with Xming
 Install Xming : [Xming X Server for Windows](https://sourceforge.net/projects/xming/)
 
-then launch X-launch.
+then start X-launch on your host machine. (select "multiple windows") and let 0 as display number (this is the number we settled in the container environment variable).
 
 
 Now, run your container and launch terminator with the command:
