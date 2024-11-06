@@ -15,9 +15,15 @@ Once finished, you're ready to go
 A DockerFile is a file that contains all the necessary instructions to create a Docker image. It describes the environment you want to work in, and you will be able to replicate in the future (what's pretty useful). 
 This is the DockerFile is based on ros2 Humble, working on Ubuntu 22.04.  
 
+You can get ros images from 2 sources on docker, please look both:
+ros: https://hub.docker.com/_/ros/
+osrf/ros: https://hub.docker.com/r/osrf/ros/tags
+
+
 ```docker
 #change the distro if needed, you can also use a ubuntu image and make your custom ROS install on it.
 FROM osrf/ros:humble-desktop-full
+#FROM ros:humble
 ARG DEBIAN_FRONTEND=noninteractive
 
 USER root
