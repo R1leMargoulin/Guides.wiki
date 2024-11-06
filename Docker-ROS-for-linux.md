@@ -2,7 +2,6 @@
 In this Guide, we will describe the steps to install a ubuntu22.04 based docker with ROS2 Humble. You can of course make the docker the ROS distribution you wish.
 
 # Docker Installation
-You can work with Docker Desktop or classic CLI docker I'll use docker Desktop fot the windows guide.
 # Docker install
 
 In order to install Docker you can go on the official Docker website : https://docs.docker.com/engine/install/ubuntu/
