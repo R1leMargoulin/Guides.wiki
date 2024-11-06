@@ -17,14 +17,14 @@ This is the DockerFile is based on ros2 Humble, working on Ubuntu 22.04.
 
 ```docker
 #change the distro if needed, you can also use a ubuntu image and make your custom ROS install on it.
-FROM ros:humble
+FROM osrf/ros:humble-desktop-full
 ARG DEBIAN_FRONTEND=noninteractive
 
 USER root
 
 RUN apt-get update
 
-RUN apt-get install -y build-essential sudo terminator iproute2 gedit lsb-release lsb-core wget nano
+RUN apt-get install -y build-essential sudo terminator iproute2 gedit lsb-release lsb-core wget nano x11-apps
 
 RUN adduser user
 RUN adduser user sudo
@@ -32,6 +32,8 @@ RUN adduser user sudo
 RUN passwd -d user
 
 USER user
+
+ENV DISPLAY=:0
 ```
 
 # Create the image from the DockerFile
@@ -44,33 +46,48 @@ Then you can right click on your DockerFile and symply choose **Build image...**
 Then, you need to give a name to your image, I'll call it **"ros2-humble-img"**
 
 # From Image to Container
-Open a terminal and type the following command. (Don't forget to change the name of the image you created (**ros2-humble-img** for me here) and the name of the container you want (**ros2-humble** for me).  
+Open a terminal and type the following command. (Don't forget to change the name of the image you created (**ros2-humble-img** for me here) and the name of the container you want (**ros2-humble** for me). 
 
 ```Bash
-docker run --name ros2-humble --user=user --env=DISPLAY=host.docker.internal:0 --volume="C:\\:/mnt/c" --restart=no --runtime=runc --network=host -t -d ros2-humble-img
+docker run --name ros2-humble --user=user --env=DISPLAY=:0 --volume="/home/YOURUSER/PATHYOUWANT:/mnt/c" --restart=no --runtime=runc --network=host -t -d ros2-humble-img
 ```
 
-- (here, we add a DISPLAY environment variable, it will serve for GUI applications, we'll see how to setup that in the next part).
-- (the volume parameter is used to make a shared directory between your host machine and your container. Here our root of our C disk (C\\) is located in the /mnt/c directory in our container. Feel free to change the volume location as you wish!)
+- (here, we add a DISPLAY environment variable, it will serve for GUI applications.
+- (the volume parameter is used to make a shared directory between your host machine and your container. Change "YOURUSER" and set a path in "PATHYOUWANT" to chose the path of the host machine, and after the ":", you can choose the path on the container to be the corresponding shared folder.
 
-![docker_desktop_ros](https://github.com/R1leMargoulin/Guides/assets/73824807/cdf9e2d2-364e-43ca-bb70-857d79d2f383)
+with the command :
+```Bash
+docker ps
+```
+you should be able to see the running containers:
+
+![image](https://github.com/user-attachments/assets/611c4cce-1e02-4e2b-b427-4d6432e89b0f)
 
 
-# GUI on the Docker with Xming
-Install Xming : [Xming X Server for Windows](https://sourceforge.net/projects/xming/)
+# GUI apps
+On the host machine, run this command to allow docker to display a window:
 
-then start X-launch on your host machine. (select "multiple windows") and let 0 as display number (this is the number we settled in the container environment variable).
-Then select "Start no client"
-Then let "clipboard" on and just click on the "next button"
-To finish you can click on "finish". You are now ready!
+```Bash
+sudo xhost +local:docker
+```
+You will have to run this command every time you turn off and on your machine, make yourself a shortcut un a .sh file or set it in your .bashrc file but you'll have the message that come with it every time.
 
-Now, run your container and launch terminator with the command:
+You are now ready!
+
+Now, run your container and launch terminator with the following commands:
+
 ```bash
-terminator -u&
+docker start ros2-humble #only if it is not already started + change with your container name
+docker exec -it ros2-humble /bin/bash #allows you to access your container's terminal
+terminator -u& #will launch terminator
 ```
+you will notice that chen I access my terminal, I can see that my user switch from "erwan" to "user"
+![image](https://github.com/user-attachments/assets/9a62a43b-1ed8-4184-a5e0-15cf80def5b6)
+
+
 You now have your best friend in order to work :)
 
-# ROS2 install
+# ROS Packages installation
 
 Don't forget to source your ROS2!
 ```bash
@@ -79,7 +96,7 @@ source /opt/ros/humble/setup.bash
 I recommand to set this one to your .bashrc file (of the container user), it will then apply every time you open your terminator.
 
 Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)  
-you will need to install the package first:
+you will need to install the package first (if you did not took the desktop-full version):
 ```bash
 sudo apt-get install ros-humble-rviz2
 ```
@@ -119,4 +136,4 @@ I'm sure it is not perfect, so please contact me if you see any point of improve
 
 Linkedin: https://fr.linkedin.com/in/erwan-martin-76b931199  
 
-mail: erwan.martin666@gmail.com/emartin@cesi.fr
+mail: erwan.martin666@gmail.com
