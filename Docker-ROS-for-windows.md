@@ -130,4 +130,4 @@ I'm sure it is not perfect, so please contact me if you see any point of improve
 
 Linkedin: https://fr.linkedin.com/in/erwan-martin-76b931199  
 
-mail: erwan.martin666@gmail.com/emartin@cesi.fr
+mail: erwan.martin666@gmail.com
