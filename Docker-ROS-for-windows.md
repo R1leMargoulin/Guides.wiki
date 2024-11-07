@@ -86,6 +86,12 @@ terminator -u&
 ```
 You now have your best friend in order to work :)
 
+## other option vcxsrv: 
+https://sourceforge.net/projects/vcxsrv/
+
+This solution has more recent updates and crashes less that xming on "big" softwares like gazebo. (I may make a tutoriel in order to run gazebo on docker, but this is an other issue)
+
+
 # ROS2 install
 
 Don't forget to source your ROS2!
