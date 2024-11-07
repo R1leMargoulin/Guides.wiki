@@ -3,6 +3,11 @@ In this Guide, we will describe the steps to install a ubuntu22.04 based docker 
 
 If you work on windows, please be careful with your firewall rules, some ports used by ROS/ROS2 may be blocked.
 
+I made a video guide on youtube, in case this one is not clear enough, don't hesitate to check it:
+
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/9ey9Bfjwi9c/0.jpg)](https://youtu.be/9ey9Bfjwi9c?si=s2Sz3oEgkiHtLj4b)
+
+
 # Docker Installation
 You can work with Docker Desktop or classic CLI docker I'll use docker Desktop fot the windows guide.
 # Docker desktop install
