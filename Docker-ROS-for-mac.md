@@ -53,7 +53,7 @@ The file has to be named "Dockerfile" (with the capital D)
 # Create the image from the DockerFile
 In a terminal, place yourself in the directory containing the Dockerfile :
 ```Bash
-cd PATH_TO DOCKERFILE_DIR
+cd PATH_TO_DOCKERFILE_DIR
 ```
 Then, run this command to create your image : 
 
