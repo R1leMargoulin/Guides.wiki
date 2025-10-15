@@ -75,6 +75,7 @@ Open a terminal and type the following command. (Don't forget to change the name
 ```Bash
 docker run \
     --name ros2-humble \
+    --privileged \
     --user=user \
     --env=DISPLAY=:0 \
     --volume="$(pwd):/mnt" \
@@ -96,12 +97,14 @@ you should be able to see the running containers:
 
 
 # GUI apps
-On the host machine, run this command to allow docker to display a window:
+Install Xquartz and launch it.
 
-```Bash
-sudo xhost +local:docker
-```
-You will have to run this command every time you turn off and on your machine, make yourself a shortcut un a .sh file or set it in your .bashrc file but you'll have the message that come with it every time.
+Check in **Xquartz -> Settings -> Security** that "Authorize network client connexion" (or something similar) is checked.
+
+Then in the xterm window of xquartz type the command : `xhost + `
+
+You should run XQuartz before running your container.
+
 
 You are now ready!
 
@@ -112,7 +115,7 @@ docker start ros2-humble #only if it is not already started + change with your c
 docker exec -it ros2-humble /bin/bash #allows you to access your container's terminal
 terminator -u& #will launch terminator
 ```
-you will notice that chen I access my terminal, I can see that my user switch from "erwan" to "user"
+you will notice that chen I access my terminal, I can see that my user switch from "erwan" to "user" (this is a Linux terminal as I don't have a mac)
 ![image](https://github.com/user-attachments/assets/9a62a43b-1ed8-4184-a5e0-15cf80def5b6)
 
 
