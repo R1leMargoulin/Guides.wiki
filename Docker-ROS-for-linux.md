@@ -107,7 +107,7 @@ You are now ready!
 
 Now, run your container and launch terminator with the following commands:
 
-```bash
+```Bash
 docker start ros2-humble #only if it is not already started + change with your container name
 docker exec -it ros2-humble /bin/bash #allows you to access your container's terminal
 terminator -u& #will launch terminator
@@ -121,26 +121,26 @@ You now have your best friend in order to work :)
 # ROS Packages installation
 
 Don't forget to source your ROS2!
-```bash
+```Bash
 source /opt/ros/humble/setup.bash
 ```
 I recommand to set this one to your .bashrc file (of the container user), it will then apply every time you open your terminator.
 
 Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)  
 you will need to install the package first (if you did not took the desktop-full version):
-```bash
+```Bash
 sudo apt-get install ros-humble-rviz2
 ```
 
 then source your bashrc if you added the ros source command:
-```bash
+```Bash
 source ~/.bashrc
 ```
 or just resource your ROS2 as we did earlier.
 
 then start your rviz!
 
-```bash
+```Bash
 rviz2
 ```
 
@@ -149,7 +149,7 @@ rviz2
 # Exporting your Image
 If you want to export your Docker Image after your ROS/ROS2 development or with your fresh ROS/ROS2 installation, use those command lines on your host machine:
 
-```bash
+```Bash
 #creating the image
 docker commit CONTAINER_NAME_OR_ID NEW_IMG_NAME
 
