@@ -47,9 +47,22 @@ USER user
 ENV DISPLAY=:0
 ```
 
-# Create the image from the DockerFile
+The file has to be named "Dockerfile" (with the capital D)
 
-For this step, I recommand to work with Visual Studio Code and install the "Docker" extension on it.
+
+# Create the image from the DockerFile
+In a terminal, place yourself in the directory containing the Dockerfile :
+```Bash
+cd PATH_TO DOCKERFILE_DIR
+```
+Then, run this command to create your image : 
+
+```Bash
+docker build -t ros2-humble-img 
+```
+
+
+If you work with Visual Studio Code, you can also install the "Docker" extension on it.
 Then you can right click on your DockerFile and symply choose **Build image...**  
 
 ![buildimagevscode](https://github.com/R1leMargoulin/Guides/assets/73824807/a42c6960-36a4-4f6d-a614-bbb57a9d5512)
@@ -60,7 +73,14 @@ Then, you need to give a name to your image, I'll call it **"ros2-humble-img"**
 Open a terminal and type the following command. (Don't forget to change the name of the image you created (**ros2-humble-img** for me here) and the name of the container you want (**ros2-humble** for me). 
 
 ```Bash
-docker run --name ros2-humble --user=user --env=DISPLAY=:0 --volume="/home/YOURUSER/PATHYOUWANT:/mnt/c" --restart=no --runtime=runc --network=host -t -d ros2-humble-img
+docker run \
+    --name ros2-humble \
+    --user=user \
+    --env=DISPLAY=:0 \
+    --volume="$(pwd):/mnt" \
+    --restart=no \
+    --runtime=runc \
+    --network=host -t -d ros2-humble-img
 ```
 
 - (here, we add a DISPLAY environment variable, it will serve for GUI applications.
