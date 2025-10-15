@@ -52,7 +52,18 @@ USER user
 
 # Create the image from the DockerFile
 
-For this step, I recommand to work with Visual Studio Code and install the "Docker" extension on it.
+In a terminal, place yourself in the directory containing the Dockerfile :
+```Bash
+cd PATH_TO DOCKERFILE_DIR
+```
+Then, run this command to create your image : 
+
+```Bash
+docker build -t ros2-humble-img 
+```
+
+
+If you work with Visual Studio Code, you can also install the "Docker" extension on it.
 Then you can right click on your DockerFile and symply choose **Build image...**  
 
 ![buildimagevscode](https://github.com/R1leMargoulin/Guides/assets/73824807/a42c6960-36a4-4f6d-a614-bbb57a9d5512)
@@ -63,7 +74,16 @@ Then, you need to give a name to your image, I'll call it **"ros2-humble-img"**
 Open a terminal and type the following command. (Don't forget to change the name of the image you created (**ros2-humble-img** for me here) and the name of the container you want (**ros2-humble** for me).  
 
 ```Bash
-docker run --name ros2-humble --user=user --env=DISPLAY=host.docker.internal:0 --volume="C:\\:/mnt/c" --restart=no --runtime=runc --network=host -t -d ros2-humble-img
+docker run \
+    --name ros2-humble \
+    --user=user \
+    --env=DISPLAY=host.docker.internal:0 \
+    --volume="$(pwd):/mnt" \
+    --restart=no \
+    --runtime=runc \
+    --volume="C:\\:/mnt/c" \
+    --network=host -t -d ros2-jazzy-img
+
 ```
 
 - (here, we add a DISPLAY environment variable, it will serve for GUI applications, we'll see how to setup that in the next part).
@@ -81,7 +101,7 @@ Then let "clipboard" on and just click on the "next button"
 To finish you can click on "finish". You are now ready!
 
 Now, run your container and launch terminator with the command:
-```bash
+```Bash
 terminator -u&
 ```
 You now have your best friend in order to work :)
@@ -95,26 +115,26 @@ This solution has more recent updates and crashes less that xming on "big" softw
 # ROS2 install
 
 Don't forget to source your ROS2!
-```bash
+```Bash
 source /opt/ros/humble/setup.bash
 ```
 I recommand to set this one to your .bashrc file (of the container user), it will then apply every time you open your terminator.
 
 Ready to work! try to launch rviz through your terminator terminal (you'll see this is SO satisfying 😆)  
 you will need to install the package first:
-```bash
+```Bash
 sudo apt-get install ros-humble-rviz2
 ```
 
 then source your bashrc if you added the ros source command:
-```bash
+```Bash
 source ~/.bashrc
 ```
 or just resource your ROS2 as we did earlier.
 
 then start your rviz!
 
-```bash
+```Bash
 rviz2
 ```
 
@@ -123,7 +143,7 @@ rviz2
 # Exporting your Image
 If you want to export your Docker Image after your ROS/ROS2 development or with your fresh ROS/ROS2 installation, use those command lines on your host machine:
 
-```bash
+```Bash
 #creating the image
 docker commit CONTAINER_NAME_OR_ID NEW_IMG_NAME
 
